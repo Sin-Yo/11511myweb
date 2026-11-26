@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資訊專業人才履歷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  formal, keynote-calm: a senior public-sector IT leader
+   IDEA   an Apple keynote slide: a bento box of facts, one fact per tile
+   PICTURE the bento grid itself; tall photo tile, one dark accent tile
+   COLOUR #F5F5F7 ground, #FFFFFF tiles, #1D1D1F ink + the single dark accent tile
+   TYPE   Inter (Latin) + Noto Sans TC (Chinese), huge bold headings, small grey labels
+   LAYOUT 12-col grid at desktop, 12-col reflow at tablet, one column on phones */
+:root{
+  color-scheme:light;
+  --bg:#F5F5F7;
+  --tile:#FFFFFF;
+  --ink:#1D1D1F;
+  --muted:#6E6E73;
+  --soft:#F5F5F7;
+  --accent:#1D1D1F;
+  --accent-ink:#FFFFFF;
+  --accent-muted:#A1A1A6;
+  --accent-soft:#2C2C2E;
+  --shadow:0 1px 2px rgba(0,0,0,.04);
+  --focus:#1D1D1F;
+  --font-latin:"Inter";
+  --font-cjk:"Noto Sans TC";
+  --font:var(--font-latin), var(--font-cjk), "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --radius:28px;
+  --gap:16px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+.bento{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+.tile{background:var(--tile);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.label{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0;line-height:1.3;margin-bottom:8px}
+.h{font-size:48px;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.note{color:var(--muted);font-size:15px;line-height:1.5;margin-top:10px}
+
+/* hero */
+.hero{justify-content:space-between;gap:28px;min-height:320px}
+.hero h1{font-size:clamp(56px,11vw,112px);font-weight:900;line-height:1;letter-spacing:-.03em}
+.hero .lead{font-size:clamp(18px,2.2vw,22px);font-weight:500;line-height:1.45;margin-top:16px;max-width:30em}
+.nav{display:flex;flex-wrap:wrap;gap:8px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--soft);font-weight:600;font-size:15px;text-decoration:none}
+.nav a:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+/* photo */
+.photo{padding:0;overflow:hidden;min-height:360px;position:relative;background:var(--tile)}
+.photo .ph{position:absolute;inset:0;width:100%;height:100%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;left:28px;bottom:24px;font-size:13px;font-weight:600;color:var(--muted)}
+
+/* small tiles */
+.sq{justify-content:space-between;min-height:200px}
+.sq .h{font-size:clamp(48px,6vw,64px)}
+.sq .h small{font-size:18px;font-weight:700;letter-spacing:0;margin-left:4px}
+
+/* experience */
+.exp ol{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 32px;margin-top:20px}
+.exp li{padding:14px 0;border-top:1px solid var(--soft)}
+.exp .org{font-weight:700;font-size:17px;line-height:1.4}
+.exp .role{color:var(--muted);font-size:15px;line-height:1.45}
+
+/* education */
+.edu ol{margin-top:20px;display:grid;gap:16px}
+.edu li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:baseline}
+.edu .deg{font-size:13px;font-weight:700;background:var(--soft);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.edu .sch{font-weight:700;font-size:17px;line-height:1.4}
+.edu .dept{grid-column:2;color:var(--muted);font-size:15px;line-height:1.45}
+
+/* dark accent tile */
+.dark{background:var(--accent);color:var(--accent-ink)}
+.dark .label{color:var(--accent-muted)}
+.dark ol{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px}
+.dark li{background:var(--accent-soft);border-radius:20px;padding:20px;font-size:17px;font-weight:600;line-height:1.45}
+.dark li b{display:block;font-size:13px;font-weight:600;color:var(--accent-muted);margin-bottom:6px}
+
+footer{padding:24px 16px 40px;text-align:center;color:var(--muted);font-size:13px}
+
+@media (hover:hover){
+  .tile:hover{transform:scale(1.02)}
+}
+@media (prefers-reduced-motion:reduce){
+  .tile{transition:none}
+  .tile:hover{transform:none}
+}
+
+/* tablet: 12-column grid */
+@media (min-width:700px){
+  .wrap{padding:24px}
+  .bento{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .tile{padding:32px}
+  .hero{grid-column:span 8}
+  .photo{grid-column:span 4}
+  .sq{grid-column:span 6}
+  .exp{grid-column:span 12}
+  .edu{grid-column:span 6}
+  .train{grid-column:span 6}
+  .dark{grid-column:span 12}
+  .exp ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dark ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* desktop: keynote bento */
+@media (min-width:1024px){
+  .wrap{padding:40px 32px}
+  .hero{grid-column:span 8;grid-row:span 2;padding:44px}
+  .photo{grid-column:span 4;grid-row:span 3}
+  .sq{grid-column:span 2;padding:24px}
+  .sq .h{font-size:52px}
+  .exp{grid-column:span 8;grid-row:span 2}
+  .edu{grid-column:span 4}
+  .train{grid-column:span 4}
+  .dark{grid-column:span 12;padding:44px}
+  .dark ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="bento">
+
+    <!-- Hero: name -->
+    <section class="tile hero" aria-labelledby="name">
+      <div>
+        <p class="label">資訊專業人才 · 個人簡歷</p>
+        <h1 id="name">您的姓名</h1>
+        <p class="lead">輔仁大學博士 · 中華民國資訊技師 · 高考資訊處理類科及格</p>
+      </div>
+      <nav class="nav" aria-label="頁內導覽">
+        <a href="#exp">經歷</a>
+        <a href="#edu">學歷</a>
+        <a href="#results">重要成果</a>
+      </nav>
+    </section>
+
+    <!-- Tall photo tile: put photo.jpg next to this file to show it -->
+    <figure class="tile photo">
+      <svg class="ph" viewBox="0 0 400 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <rect width="400" height="600" fill="var(--soft)"/>
+        <circle cx="200" cy="250" r="92" fill="#D2D2D7"/>
+        <path d="M30 600c0-118 76-196 170-196s170 78 170 196z" fill="#D2D2D7"/>
+      </svg>
+      <img src="images/myphoto.jpg" alt="個人照片" onerror="this.remove()">
+      <figcaption>個人照片</figcaption>
+    </figure>
+
+    <!-- Small square tiles -->
+    <section class="tile sq">
+      <p class="label">國家考試</p>
+      <div>
+        <p class="h">高考</p>
+        <p class="note">全國性公務人員高等考試資訊處理類科及格</p>
+      </div>
+    </section>
+
+    <section class="tile sq">
+      <p class="label">國家證照</p>
+      <div>
+        <p class="h">技師</p>
+        <p class="note">中華民國資訊技師</p>
+      </div>
+    </section>
+
+    <section class="tile sq">
+      <p class="label">服務單位</p>
+      <div>
+        <p class="h">8<small>個</small></p>
+        <p class="note">橫跨民間企業、公部門與大專院校</p>
+      </div>
+    </section>
+
+    <section class="tile sq">
+      <p class="label">重要成果</p>
+      <div>
+        <p class="h">4<small>項</small></p>
+        <p class="note">含全國第一套綜合所得稅試算系統</p>
+      </div>
+    </section>
+
+    <!-- Wide experience tile -->
+    <section class="tile exp" id="exp" aria-labelledby="exp-h">
+      <p class="label">經歷</p>
+      <h2 class="h" id="exp-h">工作經歷</h2>
+      <ol>
+        <li><p class="org">淩群電腦股份有限公司</p><p class="role">副總工程師</p></li>
+        <li><p class="org">新北市議會</p><p class="role">資訊室主任及議事組主任</p></li>
+        <li><p class="org">考選部</p><p class="role">資訊管理處分析師及科長</p></li>
+        <li><p class="org">財政部台北市國稅局</p><p class="role">電子作業科設計師</p></li>
+        <li><p class="org">台閩地區勞工保險局</p><p class="role">資訊室雇員</p></li>
+        <li><p class="org">台北縣蘆洲鄉農會</p><p class="role">資訊室辦事員</p></li>
+        <li><p class="org">台北商業大學</p><p class="role">兼任講師</p></li>
+        <li><p class="org">致理科技大學</p><p class="role">兼任講師</p></li>
+      </ol>
+    </section>
+
+    <!-- Education -->
+    <section class="tile edu" id="edu" aria-labelledby="edu-h">
+      <p class="label">學歷</p>
+      <h2 class="h" id="edu-h">學歷</h2>
+      <ol>
+        <li><span class="deg">博士</span><p class="sch">輔仁大學</p><p class="dept">應用與科學研究所博士</p></li>
+        <li><span class="deg">碩士</span><p class="sch">大同大學</p><p class="dept">資訊工程研究所碩士</p></li>
+        <li><span class="deg">學歷</span><p class="sch">台北商業大學</p></li>
+      </ol>
+    </section>
+
+    <!-- National training -->
+    <section class="tile train" aria-labelledby="train-h">
+      <p class="label">國家訓練</p>
+      <h2 class="h" id="train-h">飛耀方案</h2>
+      <p class="note">高階文官培訓飛耀方案訓練評鑑合格</p>
+    </section>
+
+    <!-- Dark accent tile: achievements -->
+    <section class="tile dark" id="results" aria-labelledby="res-h">
+      <p class="label">重要成果</p>
+      <h2 class="h" id="res-h">全國第一套，從這裡開始</h2>
+      <ol>
+        <li><b>系統開發</b>開發全國第一套綜合所得稅試算系統</li>
+        <li><b>國家考試</b>國家考試試卡光學閱讀機讀卡計分系統</li>
+        <li><b>國家考試</b>國家考試試務資訊整合系統</li>
+        <li><b>創始規劃</b>各種考試536手機預約查榜創始規劃者</li>
+      </ol>
+    </section>
+
+  </div>
+</main>
+<footer>資訊專業人才 · 個人簡歷</footer>
+</body>
+</html>
